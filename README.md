@@ -1,168 +1,112 @@
-<p align="center">
-  <a href="https://elreco.github.io/opendive/"><img src="docs/banner.png" width="600" alt="OpenDive — Your desktop, by voice or text."></a>
-  <br>
-  <a href="https://apps.microsoft.com/detail/9PC95D0GF9H9"><img src="docs/ms-store.svg" width="161" height="44" alt="Get OpenDive from Microsoft Store"></a>
-</p>
+# Recipe replay archive
 
-# OpenDive · AI desktop control by voice or text
+The short film combines kitchen footage with a reconstructed desktop. The longer clips replay saved events with the updated OpenDive interface. Their timing comes from the original recordings. To see the current bar in other scenarios, open the [expense and music demos](showcase/README.md).
 
-OpenDive is a free, open-source desktop agent for **Windows, macOS and Linux**. Ask it to work across the apps you already use. It can read a window, click a control, move between apps and type a reply. Simple commands run locally. For longer tasks, connect ChatGPT through Codex, talk to Gemini Live or run [Ollama and Whisper offline](docs/local.md).
+> **Historical results.** These recordings and timings predate OpenDive 1.0. In standard mode, [Cua Driver](../docs/cua-driver.md) now handles app launches and mouse and keyboard input. Use these results as a reference for the earlier setup.
 
-**[Download OpenDive](https://elreco.github.io/opendive/download/)** · [Quick start](#quick-start) · [Français](docs/languages/fr.md) · [74 languages](docs/languages/README.md) · [Changelog](https://github.com/elreco/opendive/releases)
+[![A pizza recipe open beside the OpenDive voice bar](../docs/demo/poster.jpg)](https://elreco.github.io/opendive/demo/opendive.mp4)
 
-> **Help build an open-source alternative to OpenAI Skydive.** Can you help an agent tell when a task is really finished? We welcome JavaScript tests, accessibility fixes and reports from macOS and Linux. You can start without an API key.
->
-> [Try a broken Save button in your browser](https://elreco.github.io/opendive/guides/vibe-coding/#draft-lab) · [Watch a Windows test (21s)](https://elreco.github.io/opendive/demo/draft-check.mp4) · [How to verify the result](https://elreco.github.io/opendive/guides/verify-ai-actions/)
->
-> [Good first issues](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Help wanted](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Roadmap](https://github.com/elreco/opendive/milestone/1) · [Meet the community](https://github.com/elreco/opendive/discussions/51)
+**[Watch the 30-second film](https://elreco.github.io/opendive/demo/opendive.mp4)** · [Gemini 4 Live at 1×](https://elreco.github.io/opendive/demo/replay.mp4) · [Local at 1×](https://elreco.github.io/opendive/demo/local.mp4)
 
-> “Find the studio gear that arrived this week. Add it to my expenses and draft a reimbursement email. Leave it in Drafts.”
+Your hands are covered in flour. The recipe is a scroll away. How much mozzarella do you need? I wanted to see if I could get an answer and start the oven timer without touching the keyboard.
 
-<p align="center">
-  <a href="https://elreco.github.io/opendive/#demo"><img src="docs/demo/opendive.gif" width="640" alt="OpenDive adds two Amazon purchases to an expense sheet and drafts a reimbursement email."></a></p>
+I made a [recipe page](scene.html) with a working oven timer and gave OpenDive the same minute of [generated speech](results/cues.json) five ways. The film cuts between the kitchen and one Gemini 4 Live session. The full replay shows every command from that session, including the pauses.
 
-[Watch the 28-second walkthrough](https://elreco.github.io/opendive/#demo) · Illustrated with sample orders and an unsent email.
+## What ran where
 
-## Download
+The [recorder](run.cjs) opens a hidden, isolated Electron window. It feeds the same audio in 20 ms chunks to OpenDive’s actual provider clients. When a client asks for an image, it gets just the recipe. The microphone and personal desktop stay out of the recording. The model can’t see the subtitles.
 
-| Desktop | Installation |
-| --- | --- |
-| [Windows](https://elreco.github.io/opendive/download/) | x64 or ARM64. GitHub installers are unsigned. The [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9) updates separately and may have an earlier version. |
-| [macOS](https://elreco.github.io/opendive/download/) | Apple silicon or Intel. Ad hoc signed, without Apple notarization. Check microphone, screen recording and accessibility permissions. |
-| [Linux](docs/linux.md) | x64 or ARM64. Install the desktop tools for your session and check the Wayland notes. |
+Only scrolling, drawing a marker and pressing Space work in the demo. The page handles those actions itself. Space starts or pauses its timer. The recorder checks each marker against the button’s bounds **after** OpenDive chooses the coordinates. The [replay](scene.js) redraws the recipe and OpenDive bar from the recorded events, with a clock and subtitles added for the viewer.
 
-[SHA-256 checksums and packages](https://github.com/elreco/opendive/releases/latest) · [Source ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Setup guides](https://elreco.github.io/opendive/guides/)
+## Ten requests in one minute
 
-## Quick start
+I ran this on a MacBook Pro with an M3 Max and 48 GB of memory. Click a model name to inspect the events. The last column covers two ingredient questions and two requests to point at a button.
 
-**Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
+| Connection | Correct | Median wait | Median for the four visual requests |
+| --- | ---: | ---: | ---: |
+| [Gemini 4 Live · Google](results/gemini-4-live.json) | 10/10 | 1,262 ms | 1,232 ms |
+| [Gemini 3.8 Live · Google](results/gemini-3.8-live.json) | 10/10 | 1,264 ms | 1,316 ms |
+| [Gemini 3.8 Live · OpenRouter](results/openrouter.json) | 10/10 | 1,487 ms | 1,422 ms |
+| [Whisper base.en + Qwen3-VL 2B · Ollama](results/qwen-local.json) | 10/10 | 320 ms | 1,451 ms |
+| [GPT-6.3 Astra Fast · ChatGPT via Codex](results/astra-fast.json) | 7/10 | 2,942 ms | 3,677 ms |
 
-1. **Try the bar.** Choose **Skip for now**, enter `label Hello` and press Enter. Try `open downloads`. Both work without an account.
-2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking.
-3. **Preview an action.** Turn on **Settings → Preferences → Simulate actions** and ask for a change. OpenDive shows the first group of proposed actions without executing them. Turn simulation off to run a task.
+I picked Gemini 4 for the film. The two direct Google runs were effectively tied overall, and 4 had the shortest wait on the visual requests. **Simple commands were quicker locally.** Whisper recognized six scroll and Space commands that OpenDive could run without asking Qwen to look at the page.
 
-![Preview a proposed action in the OpenDive bar](docs/screenshots/simulation.png)
+The clock starts at the end of the last 20 ms block that passes [OpenDive’s speech threshold](../app/speech.js). It stops when OpenDive hands off an action or displays the first piece of an answer. That distinction matters. In the film, “You need” appeared after 1,185 ms. The amount, **250 grams**, appeared after 1,211 ms. The first scroll took 979 ms and the Start timer marker took 1,237 ms.
 
-## Connect a coding agent
+Connection time and the target app’s response time are separate. Google took 660 ms to connect to Gemini 4 and 930 ms for 3.8. OpenRouter took 3,695 ms. Astra didn’t finish the last three commands before the next request or the end of the minute. Its median includes only the seven responses I saw.
 
-[Connect your coding assistant to the desktop](https://elreco.github.io/opendive/guides/desktop-mcp/) with OpenDive’s [local MCP server](docs/mcp.md) over stdio. Each screen image and desktop action requires a separate approval. This feature is available from source and in builds that include the launcher.
+These are individual runs on one page. I ran the three final Gemini sessions concurrently. The earlier Astra and local recordings used the same speech and page while I was still adjusting the instructions and how OpenDive handles markers. I warmed up the local models first. A cold start had already cost me the first ingredient answer. On the local replay the bar shows completion, a millisecond or two after the action request used in the table. [More latency tests](../docs/latency.md) cover other screens and models.
 
-## Inside OpenDive
+### What broke during filming
 
-| While you work | What happens |
-| --- | --- |
-| **Background work** | In Settings → Preferences, choose **Find background windows** and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
-| **Browser tasks** | In Preferences, open a temporary browser or opt in to connecting your signed-in browser for web tasks. [Browser controls and permission limits](docs/cua-driver.md#work-in-a-browser) |
-| **Action review** | Review predictable steps together in a [native Cua sequence](docs/cua-driver.md#native-sequences). With local Whisper, you can optionally answer routine prompts by voice. [Review settings and limits](SECURITY.md) |
-| **Change request** | Edit a running request or interrupt by voice. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
-| **A window changes** | Before sending input, OpenDive can wait for focus to settle or ask the model to look again. It drops stale coordinates. An uncertain click or changed text field can still stop the task. |
-| **An app name is approximate** | OpenDive asks you to confirm a unique inferred match. If several apps fit, use a more specific name. |
-| **Session activity** | Inspect up to 50 recent requests in Preferences. Check steps, durations and any usage or costs returned by the provider. Clear the list or quit to discard it. |
+In early takes I said “scroll up” and watched the page go down. Sometimes it scrolled twice. The marker also missed the timer. I made three changes to [Gemini Live handling](../app/gemini.js).
 
-<img width="49%" src="docs/screenshots/steer.png" alt="Correct an instruction in progress"> <img width="49%" src="docs/screenshots/compact.png" alt="Compact voice controls">
+- An unambiguous transcript now constrains the requested direction or Space press. Speech alone can’t fire a tool.
+- OpenDive suppresses duplicate inputs within the same request. It shows the first answer text while the model is still finishing its audio.
+- For “point to” requests, OpenDive [checks the text locally](../app/pointing.js) on the last frame. It can correct a marker when it finds one confident match. This works best with white English text on a colored button. It never clicks on the strength of that match.
 
-<details>
-<summary>Explore the bar, connections, permissions and session history</summary>
+Across the three final Gemini runs, all six markers landed inside the requested controls, all twelve scrolls went the right way exactly once, and all six Space presses and six quantities were correct. Icons, ambiguous labels and moving pages are still harder cases.
 
-<table>
-<tr><td width="50%"><img src="docs/screenshots/command.png" alt="Light command bar with a typed calendar request and active ChatGPT model"></td><td width="50%"><img src="docs/screenshots/listening.png" alt="Dark listening bar with a calendar answer, waveform and stop control"></td></tr>
-<tr><td align="center">Type a request</td><td align="center">Ask out loud</td></tr>
-<tr><td><img src="docs/screenshots/connect.png" alt="ChatGPT sign-in detected and voice-capable model selected"></td><td><img src="docs/screenshots/permissions.png" alt="Permissions checklist for desktop control, screen capture and microphone"></td></tr>
-<tr><td align="center">Choose your connection and model</td><td align="center">Check permissions before listening</td></tr>
-<tr><td><img src="docs/screenshots/gemini.png" alt="Google Gemini Live connection with the model and screen sharing notice"></td><td><img src="docs/screenshots/openrouter-neon.png" alt="OpenRouter API connection and model selector"></td></tr>
-<tr><td align="center">Stream with Gemini Live</td><td align="center">Choose an OpenRouter model</td></tr>
-<tr><td><img src="docs/screenshots/studio.png" alt="MonstarX Studio with its local Qwen4 model and Whisper ready"></td><td><img src="docs/screenshots/minicpm.png" alt="MiniCPM Live showing the local server and screen sharing notice"></td></tr>
-<tr><td align="center">Use a model loaded in Studio</td><td align="center">Ask MiniCPM about your screen offline</td></tr></table>
+## Check the numbers
 
-<img width="49%" src="docs/screenshots/preferences.png" alt="OpenDive preferences"> <img width="49%" src="docs/screenshots/activity.png" alt="Session activity and step timing">
-
-[Model picker](docs/screenshots/choose.png) · [Custom connection](docs/screenshots/custom.png) · [Languages](docs/screenshots/languages.png) · [Suggestion](docs/screenshots/suggestion.png) · [Vercel](docs/screenshots/vercel.png)
-
-</details>
-
-## Choose a connection
-
-In **Settings → Connection**, start with the suggested models. You can save a separate preference note for each provider in **Settings → Preferences**. **All compatible** expands a long list and keeps your selection when you collapse it. Suggestions use provider capabilities and your saved choice. They are not speed benchmarks. **Voice input** means the model can receive speech. It does not imply continuous video or spoken replies.
-
-| Goal | Start here |
-| --- | --- |
-| Talk while the screen changes | [Gemini Live, OpenRouter Live or OpenAI Realtime](https://elreco.github.io/opendive/guides/voice/) for native audio. Check the screen indicator for the active sharing mode. |
-| Use Claude | [Choose a compatible Claude model](https://elreco.github.io/opendive/guides/voice/#can-i-use-claude) with an OpenRouter, Vercel AI Gateway or TrustedRouter key. Use local Whisper to speak. Gateway charges apply. |
-| Ask about a screenshot | [ChatGPT via Codex](https://elreco.github.io/opendive/#chatgpt) or a vision model through OpenRouter API, OpenAI API, Vercel AI Gateway or a compatible endpoint. |
-| Keep processing on this computer | [Local setup](docs/local.md) with a local vision model and Whisper for speech recognition. |
-
-**Live screen** can keep sending images when the microphone is muted. **Snapshots** sends images with requests and actions. Use **Stop** to end a session. Simulation can still send data to a provider. Set **Speak replies** and the voice in **Connection**. Speech recognition and spoken replies are separate choices.
-
-## Speed and accuracy
-
-Both models ran the same ten tasks in simulated Windows apps. Each task required two correct clicks and a fresh confirmation code.
-
-[![Median first click, total time and success rates for ten shared OpenDive tasks](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
-
-[Explore each result](https://elreco.github.io/opendive/#latency) · [50-task benchmark](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
-
-## Local commands
-
-Try `open Firefox`, `scroll down` or `press space`. [Built-in commands](docs/commands.md) can act immediately without calling a model. Both command and model paths use [Cua Driver](docs/cua-driver.md) for standard app launches and desktop input. [Experimental niri and Sway support](docs/linux.md#niri-and-sway) handles scrolling separately.
-
-| [Amazon orders → expenses → email](https://elreco.github.io/opendive/#demo) | [Voice controls for a music player](https://elreco.github.io/opendive/#mix) |
-| --- | --- |
-| [![Filter orders and draft an expense report](docs/demo/orders-preview.jpg)](https://elreco.github.io/opendive/#demo) | [![Control an evening mix by voice](docs/demo/mix-preview.jpg)](https://elreco.github.io/opendive/#mix) |
-
-Both demos use [scripted scenes](demo/showcase/README.md). For timing data, see the [historical replays](demo/README.md) and [engineering notes](https://elreco.github.io/opendive/inside-opendive/).
-
-## OpenDive vs. OpenAI Skydive
-
-OpenDive is an independent open-source alternative to [OpenAI Skydive](https://openai.com/index/meet-skydive/). You choose the model, speech engine and sharing mode. The online and offline options have different capabilities and response times.
-
-<details>
-<summary>How voice requests reach the desktop</summary>
-
-![Local speech recognition, direct commands and screen-aware requests](docs/voice-paths.svg)
-
-[Measure latency on your setup](docs/latency.md) · [Test data](docs/benchmarks/README.md)
-
-</details>
-
-## Frequently asked questions
-
-**Is it free?** The app and built-in commands are free. Hosted models, voice services and subscriptions may cost money. A missing cost in Session activity means the provider may have omitted it.
-
-**Can I interrupt it?** Use **Stop** in the bar or tray. To approve a reviewed action, check the target and choose **Allow once**. [About action review](docs/commands.md#reviewing-an-action).
-
-**Can I use the keyboard?** Type directly in the bar. While it has focus, press **Ctrl+D** or **⌘D** to start voice input or toggle the microphone. The chevron reduces the bar. Click its label to expand it.
-
-## Build from source
-
-Use Node.js 24 and npm. On macOS, install the Xcode command line tools with a macOS 14 or newer SDK. On Linux, follow the [desktop setup](docs/linux.md) first.
+Run this from the repo root with Node.js 24. It reads the saved JSON files offline.
 
 ```sh
-git clone https://github.com/elreco/opendive.git
-cd opendive
-npm ci
-npm run driver
-npm start
+node demo/report.cjs
+node --test test/demo.test.js
 ```
 
-Run `npm run check` for the project checks and `npm run smoke` for the Electron smoke test.
+Each request gets until the next spoken command or the 60-second cutoff. The [report](report.cjs) checks for the expected quantity, one scroll in the requested direction, one Space press or one marker inside the control. Missing responses stay missing. The [tests](../test/demo.test.js) also check that an extra or reversed scroll and a misplaced marker fail.
 
-[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/elreco/opendive/issues/new?template=bug.yml)
+## Rebuild the film
 
-<p align="center">
-  <a href="https://github.com/elreco/opendive/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/elreco/opendive/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
-  <a href="docs/linux.md"><img alt="Hyprland setup" src="https://img.shields.io/badge/Hyprland-XWayland-165d74"></a></p>
+I used macOS, Python 3.12 and Node.js 24. Rendering a saved run needs no provider key. Use a temporary folder for the video frames and model files.
 
-## Contributors
+```sh
+npm ci
+work="$(mktemp -d)"
+mkdir "$work/footage"
+python3.12 -m venv "$work/py"
+. "$work/py/bin/activate"
+python -m pip install numpy scipy soundfile kokoro-onnx==0.6.1 imageio-ffmpeg
+export FFMPEG="$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')"
+echo "$work"
+```
 
-Thanks to everyone who [contributes code](https://github.com/elreco/opendive/graphs/contributors), reports issues and tests releases on different desktops. [Join the discussion](https://github.com/elreco/opendive/discussions/51) or [share a reproducible bug](https://github.com/elreco/opendive/issues/new?template=bug.yml). Use dummy data and remove personal information from screenshots and logs.
+Download [kokoro-v1.0.onnx and voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into that folder. Get the HD clips linked below and save them as `$work/footage/<id>.hd.mp4`, for example `1669.hd.mp4`. The replay alone uses just 1669 and 42487.
+
+```sh
+python demo/voice.py "$work"
+cp demo/results/gemini-4-live.json "$work/tape.json"
+node scripts/start.js demo/run.cjs replay "$work"
+node scripts/start.js demo/run.cjs spot "$work"
+node scripts/start.js demo/run.cjs loop "$work"
+python demo/score.py "$work"
+python demo/finish.py "$work" "$work/export"
+```
+
+To record a fresh minute, replace the `cp` step with the commands below. Set `GEMINI_API_KEY` privately in the environment first. This sends the generated audio and recipe images to Google and can incur charges.
+
+```sh
+node scripts/start.js demo/run.cjs record "$work" gemini gemini-4-live
+node demo/report.cjs "$work/tape.json"
+```
+
+Other recorder options are `gemini gemini-3.8-live`, `routerlive` with `OPENROUTER_API_KEY`, `chatgpt` with a signed-in Codex CLI, and `ollama` with [Ollama and Whisper running](../docs/local.md). Review the new replay before editing. The [shot timings](cut.json) and film titles are specific to the published Gemini 4 session.
 
 ## Credits
 
-OpenDive builds on [Opensky](https://github.com/saadkamal/opensky). The original measurements, benchmark inputs and engineering article come from that project. OpenDive's [illustrated demos](demo/showcase/README.md) use fictional data. [Recording credits](demo/README.md#credits).
+I built OpenDive with GPT-6.3 Astra in Codex. [OpenAI’s Skydive](https://openai.com/index/meet-skydive/) inspired the project. OpenDive is an independent project released under the [MIT license](../LICENSE).
 
-## License
+The [music and sound effects](score.py) are original. The voice uses [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) with `af_heart`. The [MIT license](../LICENSE) covers the original code and score. The finished videos, stills and GIF include kitchen footage under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Download source clips from Mixkit for your own edits.
 
-[MIT](LICENSE). Third-party software, model weights, media and hosted services have their own terms.
-
-Copyright 2026 Saad Kamal and Opensky contributors.
+- [1669 · a chef covering dough with flour](https://mixkit.co/free-stock-video/a-chef-covering-dough-with-flour-1669/)
+- [42467 · hands of a baker kneading a dough](https://mixkit.co/free-stock-video/hands-of-a-baker-kneading-a-dough-42467/)
+- [42469 · chef shaping a pizza](https://mixkit.co/free-stock-video/chef-shaping-a-pizza-42469/)
+- [42473 · putting sauce on pizza dough](https://mixkit.co/free-stock-video/putting-sauce-on-pizza-dough-42473/)
+- [42475 · spreading cheese on a pizza](https://mixkit.co/free-stock-video/spreading-cheese-on-a-pizza-42475/)
+- [42477 · putting pepperoni on a pizza](https://mixkit.co/free-stock-video/putting-pepperoni-on-a-pizza-42477/)
+- [42481 · hot oven baking pizzas](https://mixkit.co/free-stock-video/hot-oven-baking-pizzas-42481/)
+- [44001 · close up shot of a pepperoni pizza](https://mixkit.co/free-stock-video/close-up-shot-of-a-pepperoni-pizza-44001/)
+- [42487 · pizza while someone takes a slice](https://mixkit.co/free-stock-video/pizza-while-someone-takes-a-slice-42487/)
