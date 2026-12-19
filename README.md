@@ -1,102 +1,30 @@
-# OpenDive · Setup guides in 74 languages
+# OpenDive for Windows · Microsoft Store packaging
 
-[English](../../README.md) · [Download for your desktop](https://elreco.github.io/opendive/download/) · [Watch the demos](https://elreco.github.io/opendive/#demo)
-
-Pick your language to try a command, configure voice input and choose a model. Each guide keeps the names of settings as they appear in the app.
-
-| Start here | Try next |
+| Channel | How an update reaches users |
 | --- | --- |
-| [Type a local command](../commands.md) | [Preview an action](../screenshots/simulation.png) |
-| [Set up offline speech](../local.md) | [Check session activity](../screenshots/activity.png) |
-| [Desktop permissions](../cua-driver.md) | [Linux sessions](../linux.md#niri-and-sway) |
+| [GitHub releases](https://github.com/elreco/opendive/releases) | Desktop release downloads |
+| [Microsoft Store](https://apps.microsoft.com/detail/9PC95D0GF9H9) | A separate MSIX submission and Microsoft certification |
 
-[العربية](ar.md) · [বাংলা](bn.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [日本語](ja.md) · [Kiswahili](sw.md) · [Português](pt.md) · [Русский](ru.md) · [اردو](ur.md)
+## Build and inspect the package
 
-| Translated README | Language |
-| --- | --- |
-| [Afrikaans](af.md) | Afrikaans |
-| [Akan · Twi](ak.md) | Akan (Twi) |
-| [አማርኛ](am.md) | Amharic |
-| [العربية](ar.md) | Arabic |
-| [Azərbaycanca](az.md) | Azerbaijani |
-| [বাংলা](bn.md) | Bangla |
-| [Português do Brasil](pt-BR.md) | Brazilian Portuguese |
-| [Български](bg.md) | Bulgarian |
-| [粵語](yue.md) | Cantonese |
-| [Català](ca.md) | Catalan |
-| [Chichewa](ny.md) | Chichewa (Nyanja) |
-| [Hrvatski](hr.md) | Croatian |
-| [Čeština](cs.md) | Czech |
-| [Dansk](da.md) | Danish |
-| [Nederlands](nl.md) | Dutch |
-| [Eesti](et.md) | Estonian |
-| [Filipino](fil.md) | Filipino |
-| [Suomi](fi.md) | Finnish |
-| [Français](fr.md) | French |
-| [Deutsch](de.md) | German |
-| [Ελληνικά](el.md) | Greek |
-| [ગુજરાતી](gu.md) | Gujarati |
-| [Hausa](ha.md) | Hausa |
-| [עברית](he.md) | Hebrew |
-| [हिन्दी](hi.md) | Hindi |
-| [Magyar](hu.md) | Hungarian |
-| [Igbo](ig.md) | Igbo |
-| [Bahasa Indonesia](id.md) | Indonesian |
-| [Italiano](it.md) | Italian |
-| [日本語](ja.md) | Japanese |
-| [ಕನ್ನಡ](kn.md) | Kannada |
-| [Қазақ тілі](kk.md) | Kazakh |
-| [Ikinyarwanda](rw.md) | Kinyarwanda |
-| [한국어](ko.md) | Korean |
-| [Latviešu](lv.md) | Latvian |
-| [Lingála](ln.md) | Lingala |
-| [Lietuvių](lt.md) | Lithuanian |
-| [Malagasy](mg.md) | Malagasy |
-| [Bahasa Melayu](ms.md) | Malay |
-| [മലയാളം](ml.md) | Malayalam |
-| [मराठी](mr.md) | Marathi |
-| [नेपाली](ne.md) | Nepali |
-| [Norsk bokmål](nb.md) | Norwegian Bokmål |
-| [Afaan Oromoo](om.md) | Oromo |
-| [فارسی](fa.md) | Persian |
-| [Polski](pl.md) | Polish |
-| [Português](pt.md) | Portuguese |
-| [ਪੰਜਾਬੀ](pa.md) | Punjabi |
-| [Română](ro.md) | Romanian |
-| [Русский](ru.md) | Russian |
-| [Српски](sr.md) | Serbian (Cyrillic) |
-| [Srpski](sr-Latn.md) | Serbian (Latin) |
-| [chiShona](sn.md) | Shona |
-| [简体中文](zh.md) | Simplified Chinese |
-| [Slovenčina](sk.md) | Slovak |
-| [Slovenščina](sl.md) | Slovenian |
-| [Soomaali](so.md) | Somali |
-| [Sesotho](st.md) | Southern Sotho |
-| [Español](es.md) | Spanish |
-| [Kiswahili](sw.md) | Swahili |
-| [Svenska](sv.md) | Swedish |
-| [தமிழ்](ta.md) | Tamil |
-| [తెలుగు](te.md) | Telugu |
-| [ไทย](th.md) | Thai |
-| [繁體中文](zh-Hant.md) | Traditional Chinese |
-| [Türkçe](tr.md) | Turkish |
-| [Українська](uk.md) | Ukrainian |
-| [اردو](ur.md) | Urdu |
-| [O‘zbek](uz.md) | Uzbek |
-| [Tiếng Việt](vi.md) | Vietnamese |
-| [Wolof](wo.md) | Wolof |
-| [isiXhosa](xh.md) | Xhosa |
-| [Èdè Yorùbá](yo.md) | Yoruba |
-| [isiZulu](zu.md) | Zulu |
+The [Microsoft Store workflow](../../.github/workflows/store.yml) builds and unpacks an x64 MSIX for each stable GitHub release. The tag must match the version in `package.json` and the commit must be on main. Manual runs only build the package. The unsigned package appears under **Actions → Microsoft Store → Artifacts**. The Store delivers updates to Store installations after certification.
 
-## Voice and text
+## Optional submission setup
 
-In [the current downloads](../../README.md#download), go to **Settings → Connection → Language**. Choose **Automatic** if you switch languages, or select one to help with short spoken requests. Save your changes.
+Set the repository variables `MS_STORE_IDENTITY`, `MS_STORE_PUBLISHER` and `MS_STORE_DISPLAY_NAME` from the existing product. To enable submission, follow [Microsoft's Partner Center setup](https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/github-actions). Restrict the `microsoft-store` GitHub environment to protected release tags and store `AZURE_AD_TENANT_ID`, `SELLER_ID`, `AZURE_AD_APPLICATION_CLIENT_ID` and `AZURE_AD_APPLICATION_SECRET` as environment secrets. Only set the repository variable `MS_STORE_PUBLISH` to `true` after setup. Leaving it unset keeps submissions off. Pull requests never run the submission job.
 
-- You can type a request in any language your model understands. The picker sets a preference for replies. It doesn’t install a language pack.
-- For [local speech](../local.md#add-voice-with-whisper), install multilingual Whisper. A model with `.en` in its name only recognizes English. Each cloud model has its own voice coverage.
-- The [shortcut list](../../app/phrases.json) contains the exact phrases OpenDive can handle without a vision model. Type a matching phrase to try it offline. In a local Whisper session the same shortcut runs after transcription.
+The x64 MSIX contains OpenDive, the bundled [Cua Driver](../../docs/cua-driver.md) and an optional [Xbox Game Bar widget](https://learn.microsoft.com/en-us/xbox/game-bar/guide/pkg-manifest) for Windows desktop. Its Show and Stop arguments are fixed in the manifest. The widget opens or stops OpenDive. Desktop input still goes through Cua Driver. Opening the desktop app honors the automatic listening preference.
 
-## Help with translations
+Use PowerShell 7 on Windows x64 with Visual Studio 2022 C++ and UWP tools and Windows SDK 10.0.26100.0. Run `npm ci` in the project root. The build downloads the [Game Bar SDK](https://www.nuget.org/packages/Microsoft.Gaming.XboxGameBar/7.3.2607010) from NuGet and verifies its checksum.
 
-I used AI to draft these guides. They still need review by native speakers. If a phrase sounds off, [suggest a change](../../CONTRIBUTING.md) in the corresponding Markdown file. Keep the names of settings and the literal commands `label` and `open downloads` in English. You can translate the greeting after `label`.
+Supply the three product identity fields from Partner Center and a new output directory outside the repository.
+
+```powershell
+./packaging/store/Build.ps1 -Identity $packageName -Publisher $publisherCN -DisplayName $publisherDisplayName -OutputDirectory $newBuildPath
+```
+
+The build checks the packaged source files and extracts the unsigned MSIX using MakeAppx. Microsoft signs the Store release. Increase the application version before subsequent releases.
+
+Run `npm run check` and `npm run smoke`. On a signed installation, choose **Skip for now** and type `label Hello`. Test **Win+G → Widgets → OpenDive** with the desktop app closed and running. Check Show, Stop, closing and reopening the widget, and the update and privacy links in the tray. Confirm that Show reuses the running instance.
+
+See [Microsoft's distribution guide](https://learn.microsoft.com/en-us/xbox/game-bar/guide/distribution) for Store submission and Game Bar discovery.
