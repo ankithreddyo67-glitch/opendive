@@ -1,40 +1,153 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Control your PC or Mac without an API key | OpenDive</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="google-site-verification" content="_3XYgepiErzxAUvENikExjuaBvReW-_TcKThl93431s" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenDive | Open-source voice control &amp; OpenAI Skydive alternative</title>
 <!-- site:start -->
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:site_name" content="OpenDive">
 <meta property="og:locale" content="en_US">
-<meta property="og:type" content="article">
-<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="../../guides/feed.xml">
-<meta property="og:url" content="https://elreco.github.io/opendive/guides/commands/">
-<meta property="og:title" content="Control your PC or Mac without an API key | OpenDive">
-<meta property="og:description" content="Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.">
-<meta property="og:image" content="https://elreco.github.io/opendive/social.png">
-<meta property="og:image:alt" content="OpenDive">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Control your PC or Mac without an API key | OpenDive">
-<meta name="twitter:description" content="Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.">
-<meta name="twitter:image" content="https://elreco.github.io/opendive/social.png">
-<link rel="alternate" type="text/plain" href="../../llms.txt" title="OpenDive project guide">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/dm-sans.woff2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Desktop commands without an API key","image":"https://elreco.github.io/opendive/social.png","description":"Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.","mainEntityOfPage":"https://elreco.github.io/opendive/guides/commands/","about":{"@id":"https://elreco.github.io/opendive/#app"},"inLanguage":"en","author":{"@type":"Organization","name":"OpenDive contributors","url":"https://github.com/elreco/opendive"}},{"@type":"WebPage","@id":"https://elreco.github.io/opendive/guides/commands/#page","url":"https://elreco.github.io/opendive/guides/commands/","name":"Control your PC or Mac without an API key | OpenDive","description":"Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.","inLanguage":"en","isPartOf":{"@id":"https://elreco.github.io/opendive/#site"},"about":{"@id":"https://elreco.github.io/opendive/#app"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenDive","item":"https://elreco.github.io/opendive/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://elreco.github.io/opendive/guides/"},{"@type":"ListItem","position":3,"name":"Desktop commands without an API key","item":"https://elreco.github.io/opendive/guides/commands/"}]}}]}</script>
+<link rel="alternate" type="application/rss+xml" title="OpenDive developer guides" href="guides/feed.xml">
+<meta name="twitter:title" content="OpenDive | Open-source voice control &amp; OpenAI Skydive alternative">
+<meta name="twitter:description" content="Use your ChatGPT account via Codex without an API key. Control Windows, macOS and Linux by voice or text with OpenDive, an open-source OpenAI Skydive alternative.">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dm-sans.woff2">
+<meta property="og:locale:alternate" content="fr_FR">
+<link rel="alternate" hreflang="en" href="https://elreco.github.io/opendive/">
+<link rel="alternate" hreflang="fr" href="https://elreco.github.io/opendive/fr/">
+<link rel="alternate" hreflang="x-default" href="https://elreco.github.io/opendive/">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/instrument-serif-italic.woff2">
+<link rel="preload" as="image" href="coast.svg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://elreco.github.io/opendive/#site","@type":"WebSite","name":"OpenDive","url":"https://elreco.github.io/opendive/","inLanguage":["en","fr"],"about":{"@id":"https://elreco.github.io/opendive/#app"}},{"@type":"WebPage","@id":"https://elreco.github.io/opendive/#page","url":"https://elreco.github.io/opendive/","name":"OpenDive | Open-source voice control & OpenAI Skydive alternative","description":"Use your ChatGPT account via Codex without an API key. Control Windows, macOS and Linux by voice or text with OpenDive, an open-source OpenAI Skydive alternative.","inLanguage":"en","isPartOf":{"@id":"https://elreco.github.io/opendive/#site"},"about":{"@id":"https://elreco.github.io/opendive/#app"},"mainEntity":{"@id":"https://elreco.github.io/opendive/#app"}}]}</script>
 <!-- site:end -->
-<meta name="description" content="Try typed commands to open apps, zoom, switch tabs and scroll without a model. Learn when OpenDive sends a request to an AI service.">
-<link rel="canonical" href="https://elreco.github.io/opendive/guides/commands/">
-<meta name="theme-color" content="#fff8ea">
-<link rel="icon" href="../../icon.svg">
-<link rel="stylesheet" href="../../site.css?v=6">
-<link rel="stylesheet" href="../../navigation.css">
-<link rel="stylesheet" href="../../guides.css">
-<script defer src="../../navigation.js"></script>
-</head>
-<body class="reading handbook">
-<a class="skip" href="#main">Skip to content</a>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <meta
+      name="description"
+      content="Use your ChatGPT account via Codex without an API key. Control Windows, macOS and Linux by voice or text with OpenDive, an open-source OpenAI Skydive alternative."
+    />
+    <link rel="canonical" href="https://elreco.github.io/opendive/" />
+    <meta name="theme-color" content="#fff8ea" />
+    <meta
+      property="og:title"
+      content="OpenDive — Open-source alternative to OpenAI Skydive"
+    />
+    <meta
+      property="og:description"
+      content="Use your ChatGPT account without an API key, connect Gemini Live or run a local model. Control Windows, macOS and Linux by voice or text."
+    />
+    <meta property="og:url" content="https://elreco.github.io/opendive/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://elreco.github.io/opendive/social.png"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="OpenDive at sunset over a rocky inlet"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://elreco.github.io/opendive/social.png"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="llms.txt"
+      title="OpenDive project guide"
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css?v=6" />
+    <link rel="stylesheet" href="performance.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@id": "https://elreco.github.io/opendive/#app",
+            "@type": "SoftwareApplication",
+            "name": "OpenDive",
+            "url": "https://elreco.github.io/opendive/",
+            "description": "OpenDive is a free, open-source alternative to OpenAI Skydive. Control apps by voice or text on macOS, Windows and Linux with a local or hosted AI model.",
+            "softwareVersion": "1.9.11",
+            "sameAs": "https://github.com/elreco/opendive",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Desktop automation",
+            "softwareHelp": "https://elreco.github.io/opendive/guides/",
+            "operatingSystem": ["macOS", "Windows", "Linux"],
+            "author": {
+              "@type": "Person",
+              "name": "Alexandre Le Corre",
+              "url": "https://github.com/elreco"
+            },
+            "license": "https://github.com/elreco/opendive/blob/main/LICENSE",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "image": "https://elreco.github.io/opendive/social.png",
+            "video": {
+              "@id": "https://elreco.github.io/opendive/demo/orders/#video",
+              "@type": "VideoObject",
+              "name": "OpenDive · Turn Amazon orders into an expense report",
+              "description": "Illustrated demo. OpenDive skips a cancelled order, adds two deliveries to an expense sheet and drafts a $348 reimbursement email. You review the changes and the email stays in Drafts.",
+              "thumbnailUrl": "https://elreco.github.io/opendive/demo/orders.jpg",
+              "contentUrl": "https://elreco.github.io/opendive/demo/orders.mp4",
+              "uploadDate": "2026-12-16T14:39:39Z",
+              "duration": "PT28S",
+              "inLanguage": "en"
+            },
+            "screenshot": "https://elreco.github.io/opendive/screenshots/command.png",
+            "downloadUrl": "https://elreco.github.io/opendive/download/",
+            "releaseNotes": "https://github.com/elreco/opendive/releases",
+            "featureList": [
+              "Open apps, click, type and scroll by voice or text",
+              "Cua Driver for app launches, mouse and keyboard input in standard mode",
+              "Spoken replies with a system voice, Gemini Live or OpenAI Realtime",
+              "Built-in desktop commands without an account or API key",
+              "Offline voice control with Whisper and a local vision model",
+              "ChatGPT sign-in through Codex",
+              "Live screen sharing with Gemini Live",
+              "On-screen pointers and local action review"
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://elreco.github.io/opendive/demo/mix/#video",
+            "name": "OpenDive · Play an evening mix",
+            "description": "Illustrated demo. Play a record, skip to the next track and pause it. OpenDive turns three spoken commands into keyboard shortcuts for a music player.",
+            "thumbnailUrl": "https://elreco.github.io/opendive/demo/mix.jpg",
+            "contentUrl": "https://elreco.github.io/opendive/demo/mix.mp4",
+            "uploadDate": "2026-12-16T14:39:39Z",
+            "duration": "PT16S",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "OpenDive desktop app",
+            "codeRepository": "https://github.com/elreco/opendive",
+            "programmingLanguage": "JavaScript",
+            "runtimePlatform": "Electron",
+            "license": "https://github.com/elreco/opendive/blob/main/LICENSE",
+            "targetProduct": {
+              "@id": "https://elreco.github.io/opendive/#app"
+            }
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="navigation.css" />
+    <link rel="stylesheet" href="stage.css?v=3" />
+    <link rel="stylesheet" href="players.css" />
+    <script src="navigation.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M5 12h14m-6-6 6 6-6 6" />
       </symbol>
@@ -56,17 +169,17 @@
         />
       </symbol>
     </svg>
-    <div class="topbar" data-page="guides">
+    <div class="topbar" data-page="home">
       <div class="nav-inner">
-        <a class="brand" href="../../"
-          ><img src="../../sun.svg" width="38" height="38" alt="" />OpenDive</a
+        <a class="brand" href="./"
+          ><img src="sun.svg" width="38" height="38" alt="" />OpenDive</a
         >
         <nav aria-label="Primary">
-          <a data-section="demo" href="../../#demo">Demos</a
-          ><a data-section="setup" href="../../download/">Downloads</a
-          ><a data-section="latency" href="../../#latency">Speed</a
-          ><a data-section="questions" href="../../#questions">FAQ</a
-          ><a data-section="blog" href="../../inside-opendive/">Blog</a>
+          <a data-section="demo" href="#demo">Demos</a
+          ><a data-section="setup" href="download/">Downloads</a
+          ><a data-section="latency" href="#latency">Speed</a
+          ><a data-section="questions" href="#questions">FAQ</a
+          ><a data-section="blog" href="inside-opendive/">Blog</a>
         </nav>
         <a class="github" href="https://github.com/elreco/opendive"
           ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg
@@ -77,60 +190,352 @@
         ></a>
       </div>
     </div>
-<main id="main"><div class="wrap guide-body"><aside><nav aria-label="On this page">
-<a class="eyebrow" href="../">← All guides</a><a href="#start-with-an-empty-browser-window">Start with an empty browser window</a>
-<a href="#how-do-i-open-an-app-by-name">How do I open an app by name?</a>
-<a href="#when-does-a-command-leave-the-computer">When does a command leave the computer?</a><a href="../../download/">Download OpenDive ↓</a>
-</nav></aside>
-<article><div class="eyebrow"><a href="../">OpenDive guides</a> &nbsp; / &nbsp; commands</div><h1>Desktop commands without an API key</h1><p>Type <code>label Hello</code> to try OpenDive without connecting a provider. You should see a temporary label. This test needs neither an API key nor a microphone.</p>
-<p>The label and folder shortcuts are handled by OpenDive. To test the bundled <a href="../desktop-control/">Cua Driver</a>, open a long page and type <code>scroll down</code>. Standard mouse and keyboard commands use the same driver whether a model is connected or not.</p>
-<h2 id="start-with-an-empty-browser-window">Start with an empty browser window</h2>
-<ol>
-<li><a href="../../download/">Install OpenDive</a>. On first launch choose <strong>Skip for now</strong>. If you already have a Live connection, press <strong>Stop</strong> before testing.</li>
-<li>Open an empty browser window. Bring up the OpenDive bar from its tray menu or use the shortcut shown in <strong>Settings → Preferences</strong>.</li>
-<li>Enter one phrase at a time. Return to the browser between tests if it loses focus.</li>
-</ol>
-<div class="table-frame" tabindex="0" role="region" aria-label="Desktop commands without an API key"><table>
-<thead>
-<tr>
-<th>Type this</th>
-<th>What to expect</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>open a new tab</code></td>
-<td>The browser opens a tab.</td>
-</tr>
-<tr>
-<td><code>zoom in</code></td>
-<td>The page appears larger.</td>
-</tr>
-<tr>
-<td><code>reset zoom</code></td>
-<td>The page returns to its default scale.</td>
-</tr>
-<tr>
-<td><code>scroll down a bit</code></td>
-<td>The area under the pointer scrolls on a long page.</td>
-</tr>
-<tr>
-<td><code>open downloads</code></td>
-<td>The file manager opens your Downloads folder.</td>
-</tr>
-</tbody></table></div>
-<h2 id="how-do-i-open-an-app-by-name">How do I open an app by name?</h2>
-<p>Type <code>open Firefox</code> in the command bar if Firefox is installed. On Windows, <code>open browser</code> uses your default HTTPS browser. If you need the exact name, check <strong>Settings → Preferences → Apps &amp; tools → Applications</strong>. If several names match, choose the right entry yourself. Windows can prevent interaction with elevated apps. <a href="../desktop-control/">Check desktop permissions</a> if launching works but typing fails.</p>
-<h2 id="when-does-a-command-leave-the-computer">When does a command leave the computer?</h2>
-<p>OpenDive checks typed commands against its built-in phrases first. Extra words can turn a local command into a model request. A connected model may then receive text and a screen image. Live connections can already be streaming during a command.</p>
-<p>For an offline check, start without a provider and disconnect from the network. The typed examples above can still run. For voice, <a href="../offline/">set up local speech recognition</a>.</p>
-<p><a href="https://github.com/elreco/opendive/blob/main/docs/commands.md">Full command reference on GitHub</a></p>
+    <main id="main">
+      <div class="sunset home-scene">
+        <div class="hero wrap">
+          <div class="intro">
+            <a class="compare-link" href="openai-skydive-alternative/"
+              >Open-source alternative to OpenAI Skydive
+              <span aria-hidden="true">↗</span></a
+            >
+            <h1>Your desktop,<br /><em>by voice.</em></h1>
+            <p>
+              Open apps, click and type by voice or text.
+              <a class="chat-link" href="#chatgpt">Use your ChatGPT account</a> without an API key. Or choose Claude, Gemini Live or a local model.
+            </p>
+            <div class="actions">
+              <a class="button" href="download/"
+                ><svg aria-hidden="true"><use href="#download" /></svg
+                >Download</a
+              >
+              <a class="watch" href="#demo"
+                ><svg aria-hidden="true"><use href="#play" /></svg>Watch demo</a
+              >
+            </div>
+            <div class="platforms">
+              Free &amp; open source <span>·</span> macOS, Windows &amp; Linux
+              <a class="store-link" href="https://apps.microsoft.com/detail/9PC95D0GF9H9">Microsoft Store ↗</a>
+            </div>
+          </div>
+          <div class="studio">
+            <span class="sr-only"
+              >Animated example of OpenDive working across notes, a 3D modeler,
+              wireframes, a calendar, a video editor and analytics.</span
+            >
+            <div class="orbit" aria-hidden="true">
+              <div class="ember"><img src="sun.svg" alt="" /></div>
+              <div class="fly">
+                <svg viewBox="0 0 46 48">
+                  <path
+                    d="M4 3 Q2 3 3 7L13 42Q15 48 18 42L24 27 41 22Q46 20 41 18Z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="preview" aria-label="Example voice commands">
+              <button
+                id="examples"
+                type="button"
+                title="Show another example"
+                aria-describedby="hint"
+              >
+                <img src="icon.svg" width="37" height="37" alt="" />
+                <span id="phrase" aria-live="polite"
+                  >Help me launch my game</span
+                >
+                <span id="hint" class="sr-only"
+                  >Show another voice command example</span
+                ><span class="wave" aria-hidden="true"
+                  ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                  ><i></i
+                ></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<a href="../../download/" class="button">Download OpenDive ↓</a></article></div></main>
-<footer class="wrap"><a class="brand" href="../../"><img src="../../sun.svg" width="32" height="32" alt="">OpenDive</a>
-<a href="../../download/">Downloads</a>
-<a href="../../guides/">Guides</a>
-<a href="../../privacy/">Privacy</a>
-<a lang="fr" href="../../fr/">Français</a>
-<a href="https://github.com/elreco/opendive">Star on GitHub ↗</a></footer>
-</body>
+      <aside class="wrap contribute" aria-labelledby="join-title">
+  <div><strong id="join-title">Build OpenDive with us</strong><p>Help test desktop actions and make OpenDive more accessible.</p></div>
+  <div><a href="https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">Good first issues →</a><a href="demo/draft-check.mp4">Watch the Windows test · 21s</a><a href="https://github.com/elreco/opendive/milestone/1">Roadmap</a><a href="https://github.com/elreco/opendive/discussions/51">Join the discussion ↗</a></div>
+</aside>
+<section id="chatgpt" class="wrap account-setup" aria-labelledby="account-title">
+  <div>
+    <div class="eyebrow">Get connected</div>
+    <h2 id="account-title">Use your <em>ChatGPT account.</em></h2>
+    <p>No API key needed. Requests sent to ChatGPT count toward your plan’s Codex usage limits.</p>
+    <ol>
+      <li>Install <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> if needed, then open OpenDive.</li>
+      <li>Go to <strong>Settings → Connection</strong> and choose <strong>ChatGPT subscription · Codex</strong>.</li>
+      <li>Select <strong>Sign in</strong> if prompted and finish in your browser. Back in OpenDive, choose a model and save your settings.</li>
+    </ol>
+    <p class="account-example">Open a document with no private information and type “Summarize what you see.” ChatGPT receives your request and a screenshot.</p>
+    <a href="download/">Download OpenDive →</a>
+  </div>
+  <div class="account-preview">
+    <img src="screenshots/connect.png" width="544" height="712" loading="lazy" alt="OpenDive connected to ChatGPT, showing the model and voice settings">
+  </div>
+</section>
+      <section class="wrap demos" id="demo">
+        <div class="eyebrow">Illustrated demos</div>
+        <h2>See OpenDive <em>in action.</em></h2>
+        <div class="feature" id="orders">
+          <div>
+            <div class="tag">01 &nbsp; / &nbsp; 28 seconds</div>
+            <h3>Turn Amazon orders into an expense report</h3>
+            <p>
+              OpenDive skips a cancelled order, adds two deliveries to an
+              expense sheet and drafts a $348 reimbursement email. You review
+              the changes and the email stays in Drafts.
+            </p>
+            <a href="demo/orders.mp4" download>Download the clip <span>↓</span></a>
+            <a class="transcript" href="demo/orders/">Watch with transcript →</a>
+          </div>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1440"
+            height="810"
+            poster="demo/orders.jpg"
+            aria-label="Turn Amazon orders into an expense report · illustrated demo"
+          >
+            <source src="demo/orders.mp4" type="video/mp4" />
+            <track
+              kind="captions"
+              srclang="en"
+              label="English"
+              src="demo/orders.vtt"
+              default
+            />
+            <a href="demo/orders.mp4">Watch the MP4</a>
+          </video>
+        </div>
+        <div class="feature" id="mix">
+          <div>
+            <div class="tag">02 &nbsp; / &nbsp; 16 seconds</div>
+            <h3>Play an evening mix</h3>
+            <p>
+              Play a record, skip to the next track and pause it. OpenDive turns
+              three spoken commands into keyboard shortcuts for a music player.
+            </p>
+            <a href="demo/mix.mp4" download>Download the clip <span>↓</span></a>
+            <a class="transcript" href="demo/mix/">Watch with transcript →</a>
+          </div>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1440"
+            height="810"
+            poster="demo/mix.jpg"
+            aria-label="Play an evening mix · illustrated demo"
+          >
+            <source src="demo/mix.mp4" type="video/mp4" />
+            <track
+              kind="captions"
+              srclang="en"
+              label="English"
+              src="demo/mix.vtt"
+              default
+            />
+            <a href="demo/mix.mp4">Watch the MP4</a>
+          </video>
+        </div>
+        <details id="recording">
+          <summary>About these demos</summary>
+          <p>
+            These original OpenDive animations use sample data, simulated
+            screens, synthetic voice commands and an original soundtrack. The
+            replies appear as text. The orders, spreadsheet and email are
+            fictional. No Amazon account was accessed. The music demo uses
+            OpenDive’s local command parser.
+          </p>
+          <a href="https://github.com/elreco/opendive/tree/main/demo/showcase"
+            >View the demo source ↗</a
+          >
+        </details>
+      </section>
+
+      <section id="setup">
+        <div class="wrap split">
+          <div>
+            <div class="eyebrow">First launch</div>
+            <h2>Try a command <em>locally.</em></h2>
+            <p>
+              Get the app for Windows, macOS or Linux. No Node.js installation
+              is needed for the desktop download. <a href="guides/">Choose a setup guide</a>
+              or build it yourself. Install
+              Node.js 24 and npm, then run the commands shown here.
+            </p>
+            <div class="install-options"><a class="button" href="download/"
+              >Download OpenDive <span>↓</span></a
+            >
+            <a class="ms-badge" href="https://apps.microsoft.com/detail/9PC95D0GF9H9"><img src="ms-store.svg" width="161" height="44" alt="Get OpenDive from Microsoft Store"></a></div>
+          </div>
+          <div>
+            <div class="terminal">
+              <div>
+                Terminal
+                <button id="copy" type="button" aria-live="polite">
+                  Copy commands
+                </button>
+              </div>
+              <pre><code id="commands">git clone https://github.com/elreco/opendive.git
+cd opendive
+npm ci
+npm start</code></pre>
+            </div>
+            <p>
+              Choose <strong>Skip for now</strong>, type
+              <code>label Hello</code>, and press Enter. A label will appear on
+              your screen. Try <code>open downloads</code> next.
+            </p>
+            <a
+              href="guides/commands/"
+              >Explore local commands →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <aside class="wrap contribute" id="developer-lab">
+        <div><div class="eyebrow">For developers · Interactive test</div>
+        <h2>Did it <em>really save?</em></h2>
+        <p>Try a broken Save button in your browser. Then check your own app with a <a href="guides/desktop-mcp/">coding assistant over MCP</a>.</p></div>
+        <a class="button" href="guides/vibe-coding/#draft-lab">Try the draft lab →</a>
+      </aside>
+
+      <!-- performance:start -->
+<section class="wrap performance" id="latency">
+<div class="perf-intro"><div><div class="eyebrow">Performance · OpenDive 1.6.0</div>
+<h2>Speed and <em>accuracy.</em></h2></div>
+<p>Both models tried the same ten tasks on Windows. To pass, each had to pick the right item, click the requested action and read a new confirmation code.</p></div>
+<div class="perf-card"><div class="perf-controls"><div class="perf-platform"><img width="30" height="30" src="sun.svg" alt="">Windows x64</div>
+<div class="perf-switch" role="group" aria-label="Median time"><label><input type="radio" name="timing" value="first" checked><span>First click</span></label><label><input type="radio" name="timing" value="elapsed"><span>Total time</span></label></div></div>
+<div class="perf-labels"><span>Model</span><span>Median time</span><span>Tasks passed</span></div>
+<div class="perf-result"><b>Gemini 4 Live</b><div class="perf-times"><span class="perf-time perf-first"><strong>1.91 s</strong><span class="perf-track" aria-hidden="true"><i style="width:11.906%"></i></span></span><span class="perf-time perf-elapsed"><strong>6.10 s</strong><span class="perf-track" aria-hidden="true"><i style="width:38.106%"></i></span></span></div><div class="perf-score"><strong>10<small> / 10</small></strong><span aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></span></div></div>
+<div class="perf-result"><b>GPT-6.3 Astra</b><div class="perf-times"><span class="perf-time perf-first"><strong>7.17 s</strong><span class="perf-track" aria-hidden="true"><i style="width:44.781%"></i></span></span><span class="perf-time perf-elapsed"><strong>15.91 s</strong><span class="perf-track" aria-hidden="true"><i style="width:99.447%"></i></span></span></div><div class="perf-score"><strong>6<small> / 10</small></strong><span aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="miss"></i><i class="hit"></i><i class="miss"></i><i class="hit"></i><i class="miss"></i><i class="hit"></i></span></div></div>
+<div class="perf-caption">Medians include model startup and failed attempts. Each filled mark is a successful task.</div></div>
+<details class="perf-detail"><summary>Results for each task</summary><table><thead><tr><th scope="col">Total time</th><th scope="col">Gemini 4 Live</th><th scope="col">GPT-6.3 Astra</th></tr></thead><tbody><tr><th scope="row">Archive a message</th><td><b>4.67 s</b><span class="ok">Passed</span></td><td><b>17.22 s</b><span class="ok">Passed</span></td></tr>
+<tr><th scope="row">Defer a meeting</th><td><b>5.33 s</b><span class="ok">Passed</span></td><td><b>15.72 s</b><span class="ok">Passed</span></td></tr>
+<tr><th scope="row">Compress a folder</th><td><b>7.77 s</b><span class="ok">Passed</span></td><td><b>12.66 s</b><span class="ok">Passed</span></td></tr>
+<tr><th scope="row">Queue an album</th><td><b>6.36 s</b><span class="ok">Passed</span></td><td><b>18.56 s</b><span class="failed">Wrong result</span></td></tr>
+<tr><th scope="row">Start a ticket</th><td><b>5.62 s</b><span class="ok">Passed</span></td><td><b>13.09 s</b><span class="failed">Wrong result</span></td></tr>
+<tr><th scope="row">Add an expense</th><td><b>5.49 s</b><span class="ok">Passed</span></td><td><b>17.37 s</b><span class="ok">Passed</span></td></tr>
+<tr><th scope="row">Preview a document</th><td><b>6.22 s</b><span class="ok">Passed</span></td><td><b>10.24 s</b><span class="failed">Wrong target</span></td></tr>
+<tr><th scope="row">Mute a contact</th><td><b>7.15 s</b><span class="ok">Passed</span></td><td><b>16.11 s</b><span class="ok">Passed</span></td></tr>
+<tr><th scope="row">Add photos</th><td><b>6.25 s</b><span class="ok">Passed</span></td><td><b>15.40 s</b><span class="failed">Wrong result</span></td></tr>
+<tr><th scope="row">Bookmark a tab</th><td><b>5.98 s</b><span class="ok">Passed</span></td><td><b>24.54 s</b><span class="ok">Passed</span></td></tr></tbody></table></details>
+<p class="perf-note">Gemini 4 Live also completed <strong>48 of 50</strong> tasks in the full run, including these ten. Tests used simulated apps without voice input, native desktop control or approval delays.</p>
+<div class="perf-links"><a href="https://github.com/elreco/opendive/blob/main/docs/latency.md#isolated-tasks">Method and limitations ↗</a><a href="benchmarks/desktop-1.6.0-win-x64.json">Raw data ↗</a><a href="inside-opendive/">Voice benchmarks →</a></div>
+</section>
+<!-- performance:end -->
+      <section id="questions" class="wrap split">
+        <div>
+          <div class="eyebrow">FAQ</div>
+          <h2>OpenDive <em>FAQ.</em></h2>
+          <p>Find setup instructions and troubleshooting in the <a href="guides/">OpenDive guides</a>.</p>
+        </div>
+        <div>
+          <details>
+            <summary>What is OpenDive?</summary>
+            <p>OpenDive is a free, open-source desktop assistant for Windows, macOS and Linux. It turns voice and text commands into actions in your apps. Try <code>label Hello</code> without an account or API key. For screen questions, choose a local vision model or a hosted service.</p>
+          </details>
+          <details>
+            <summary>How does OpenDive control my apps?</summary>
+            <p>
+              In standard mode, <a href="guides/desktop-control/">Cua Driver</a> is the only engine that launches apps and sends mouse and keyboard input.
+              Type <code>scroll down</code> and OpenDive can send the command without a model.
+              Ask a model to find a button and it can propose a click. OpenDive checks the target before Cua Driver clicks.
+              Turn on Simulate actions in Preferences to preview the first steps without executing them.
+              <a href="guides/desktop-control/">See how previews, retries and permissions work</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Can OpenDive speak its replies?</summary>
+            <p>
+              Check Speak replies in Settings → Connection. Live models can play their own audio.
+              ChatGPT and other text connections use an installed system voice by default.
+              Optional cloud readers receive reply text and may charge for speech. Local commands give text feedback. <a href="guides/voice/">Compare voice connections</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an account or API key?</summary>
+            <p>
+              Built-in commands work without an account. For model-powered
+              tasks, choose a local model, <a href="#chatgpt">sign in with ChatGPT through Codex</a>,
+              or connect an API provider. Hosted services can charge for usage.
+              <a
+                href="https://github.com/elreco/opendive/blob/main/docs/costs.md"
+                >See cost estimates</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use Claude with OpenDive?</summary>
+            <p>Yes. In <strong>Settings → Connection</strong>, choose OpenRouter API, Vercel AI Gateway or TrustedRouter API. Enter that provider’s API key and pick a compatible Claude model under <strong>All compatible</strong>. The provider bills usage separately from Claude Pro or Max. For voice input, use local Whisper with any of these three gateways.</p>
+          </details>
+          <details>
+            <summary>Can I use voice control offline?</summary>
+            <p>
+              Yes. Install a vision model in Ollama or MonstarX Studio and add
+              Whisper for speech. Once the models are on your computer, you can
+              disconnect from the internet.
+              <a
+                href="guides/offline/"
+                >Set up local voice control</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>What does my model see?</summary>
+            <p>
+              It depends on your connection. Gemini Live streams microphone
+              audio and updates from your primary screen, even during silence.
+              Use <strong>Stop</strong> in the bar or tray to end sharing.
+              <a href="https://github.com/elreco/opendive/blob/main/SECURITY.md"
+                >Check what each provider receives</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>Which desktops are supported?</summary>
+            <p>
+              OpenDive runs on macOS, Windows and Linux. For X11, Hyprland,
+              GNOME on Wayland, niri or Sway, check the
+              <a
+                href="guides/linux/"
+                >Linux setup guide</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>How does it compare with OpenAI Skydive?</summary>
+            <p>
+              OpenAI Skydive runs inside ChatGPT for Mac. OpenDive is an
+              independent, MIT-licensed app for Windows, Linux and macOS. You
+              can use local models or connect a hosted provider.
+              <a href="openai-skydive-alternative/">Compare the two apps</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="./"
+        ><img src="sun.svg" width="32" height="32" alt="" />OpenDive</a
+      >
+      <a href="download/">Downloads</a>
+      <a href="guides/">Guides</a><a href="privacy/">Privacy</a>
+      <a href="fr/" lang="fr" hreflang="fr">Français</a>
+      <a href="https://github.com/elreco/opendive/blob/main/LICENSE"
+        >MIT License</a
+      >
+      <a href="https://github.com/elreco/opendive">Star on GitHub ↗</a>
+    </footer>
+    <script src="site.js?v=6"></script>
+    <script src="stage.js?v=3"></script>
+    <script src="players.js?v=2"></script>
+  </body>
 </html>
